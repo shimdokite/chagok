@@ -1,0 +1,46 @@
+
+> chagok@0.1.0 pretest
+> npm run style:check
+
+
+> chagok@0.1.0 style:check
+> node scripts/check-function-spacing.mjs
+
+코드 간격: 152개 파일 검사, 위반 0건
+
+> chagok@0.1.0 test
+> vitest run apps/mobile/src/benefits/cache.test.ts
+
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+ ❯ apps/mobile/src/benefits/cache.test.ts (13 tests | 1 failed) 17ms
+   × 더 보기 중 복귀하면 첫 페이지도 다시 읽어 외부 승인 상태를 반영한다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/mobile/src/benefits/cache.test.ts > 더 보기 중 복귀하면 첫 페이지도 다시 읽어 외부 승인 상태를 반영한다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/mobile/src/benefits/cache.test.ts:223:33
+    221|     finishPage?.();
+    222|     await Promise.all([more, refresh]);
+    223|     expect(pageSignal?.aborted).toBe(true);
+       |                                 ^
+    224|     expect(observer.getCurrentResult().data?.pages[0].status).toBe("AP…
+    225|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  15:23:18
+   Duration  462ms (transform 46%, import 36%, tests 12%, worker 6%)
+

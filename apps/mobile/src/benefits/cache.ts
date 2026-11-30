@@ -46,13 +46,38 @@ export class BenefitsCache {
   }
 
   refresh() {
-    return this.client.invalidateQueries({ queryKey: ["benefits"] });
+    return refreshBenefits(this.client);
   }
 
   dispose() {
     void this.client.cancelQueries();
     this.client.clear();
   }
+}
+
+// Lifecycle events can overlap. Keep a running read; mutations still use the
+// default invalidateQueries behavior to replace reads started before the write.
+export function refreshBenefits(
+  client: QueryClient,
+  queryKey: readonly unknown[] = ["benefits"],
+) {
+  const filters = { queryKey, exact: queryKey.length > 1 };
+  return Promise.all([
+    // A next-page read cannot refresh older pages after an external review.
+    client.invalidateQueries({
+      ...filters,
+
+      predicate: (query) => !!query.state.fetchMeta?.fetchMore,
+    }),
+    client.invalidateQueries(
+      {
+        ...filters,
+
+        predicate: (query) => !query.state.fetchMeta?.fetchMore,
+      },
+      { cancelRefetch: false },
+    ),
+  ]);
 }
 
 export function requireCompanyScope(

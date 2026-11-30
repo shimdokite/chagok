@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-30 Asia/Seoul",
+  "preservedExistingFileCount": 44,
+  "changedExistingFiles": [],
+  "learningUntrackedAndIgnored": true,
+  "learningInterviewCount": 5,
+  "learningQuestionSpaces": 17,
+  "metricsRecomputed": [
+    "day-08-before-1796019869581",
+    "day-08-after-1796019894188"
+  ],
+  "sameBuildAndMeasurementScript": true,
+  "finalSourceHashesMatch": true,
+  "gitDiffCheck": true,
+  "draftStructure": true,
+  "documentLinksChecked": true
+}

@@ -1,0 +1,60 @@
+(node:6743) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6743) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/apps/mobile/src/benefits/cache.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/apps/mobile/package.json.
+(node:6743) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/api/src/auth/store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/api/package.json.
+(node:6743) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/contracts/src/benefits.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/contracts/package.json.
+{
+  "runId": "day-08-before-1796019469504",
+  "summary": {
+    "focus-only": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 40,
+      "cancelled": 0,
+      "responseBytes": 18740,
+      "medianMs": 6.301520499999981,
+      "p95Ms": 9.484084000000053
+    },
+    "active-focus-overlap": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 80,
+      "cancelled": 40,
+      "responseBytes": 32239,
+      "medianMs": 50.319604499999855,
+      "p95Ms": 59.78458300000011
+    },
+    "focus-active-overlap": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 80,
+      "cancelled": 40,
+      "responseBytes": 26998,
+      "medianMs": 52.33643700000016,
+      "p95Ms": 57.221250000000055
+    },
+    "admin-refresh": {
+      "attempts": 0,
+      "successes": 0,
+      "requests": 0,
+      "cancelled": 0,
+      "responseBytes": 0,
+      "medianMs": null,
+      "p95Ms": null
+    }
+  },
+  "checks": [
+    "all employee reads preserve 99000 available and SUBMITTED claim"
+  ],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n0 !== 1\n"
+  },
+  "preserved": true
+}

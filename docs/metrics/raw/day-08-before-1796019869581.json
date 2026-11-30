@@ -1,0 +1,2304 @@
+{
+  "runId": "day-08-before-1796019869581",
+  "phase": "before",
+  "samples": [
+    {
+      "scenario": "focus-only",
+      "index": -3,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 14.109125000000006
+    },
+    {
+      "scenario": "focus-only",
+      "index": -2,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 5.704499999999996
+    },
+    {
+      "scenario": "focus-only",
+      "index": -1,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 4.4481250000000045
+    },
+    {
+      "scenario": "focus-only",
+      "index": 0,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 4.597582999999986
+    },
+    {
+      "scenario": "focus-only",
+      "index": 1,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 4.113957999999911
+    },
+    {
+      "scenario": "focus-only",
+      "index": 2,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.556916000000001
+    },
+    {
+      "scenario": "focus-only",
+      "index": 3,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.883874999999989
+    },
+    {
+      "scenario": "focus-only",
+      "index": 4,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.9747919999999795
+    },
+    {
+      "scenario": "focus-only",
+      "index": 5,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.253500000000031
+    },
+    {
+      "scenario": "focus-only",
+      "index": 6,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.772874999999999
+    },
+    {
+      "scenario": "focus-only",
+      "index": 7,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.900041999999985
+    },
+    {
+      "scenario": "focus-only",
+      "index": 8,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.0211250000000973
+    },
+    {
+      "scenario": "focus-only",
+      "index": 9,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 2.9375
+    },
+    {
+      "scenario": "focus-only",
+      "index": 10,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 2.9844170000000076
+    },
+    {
+      "scenario": "focus-only",
+      "index": 11,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 4.777707999999961
+    },
+    {
+      "scenario": "focus-only",
+      "index": 12,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.095625000000041
+    },
+    {
+      "scenario": "focus-only",
+      "index": 13,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.767708999999968
+    },
+    {
+      "scenario": "focus-only",
+      "index": 14,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.4637500000000045
+    },
+    {
+      "scenario": "focus-only",
+      "index": 15,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.1608340000000226
+    },
+    {
+      "scenario": "focus-only",
+      "index": 16,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.4913340000000517
+    },
+    {
+      "scenario": "focus-only",
+      "index": 17,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.5518339999999853
+    },
+    {
+      "scenario": "focus-only",
+      "index": 18,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 3.0577910000000657
+    },
+    {
+      "scenario": "focus-only",
+      "index": 19,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 4.044915999999944
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": -3,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 59.77741600000002
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": -2,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.64762500000006
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": -1,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 53.680375000000026
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 0,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.52629200000001
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 1,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.72858299999996
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 2,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 51.818874999999935
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 3,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.833167
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 4,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.599666999999954
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 5,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 51.83595799999989
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 6,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 52.712334000000055
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 7,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 80.34504100000004
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 8,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 54.49350000000004
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 9,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 55.393084000000044
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 10,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 55.346000000000004
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 11,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.98645799999986
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 12,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.25195800000006
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 13,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.12929099999997
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 14,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.31833299999994
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 15,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 56.652916000000005
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 16,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.08545800000002
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 17,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.487333000000035
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 18,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 0
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 58.862708999999995
+    },
+    {
+      "scenario": "active-focus-overlap",
+      "index": 19,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.752250000000004
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": -3,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 48.40633399999979
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": -2,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 48.612583000000086
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": -1,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.53687499999978
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 0,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.08966700000019
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 1,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 52.67183399999976
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 2,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 51.74483400000008
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 3,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.770082999999886
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 4,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.28099999999995
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 5,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.75237500000003
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 6,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.599541000000045
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 7,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.87308299999995
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 8,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 48.891208000000006
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 9,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.974334
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 10,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.04041700000016
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 11,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.440042000000176
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 12,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.97116600000027
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 13,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.7863339999999
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 14,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.67820800000027
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 15,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.88083299999971
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 16,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 50.40866599999981
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 17,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 48.96895799999993
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 18,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 48.48108400000001
+    },
+    {
+      "scenario": "focus-active-overlap",
+      "index": 19,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "home",
+          "outcome": "cancelled",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "cancelled",
+          "responseBytes": 381
+        },
+        {
+          "resource": "home",
+          "outcome": "success",
+          "responseBytes": 556
+        },
+        {
+          "resource": "history",
+          "outcome": "success",
+          "responseBytes": 381
+        }
+      ],
+      "durationMs": 49.318583999999646
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": -3,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 51.40266700000029
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": -2,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 45.50354200000038
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": -1,
+      "warmup": true,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 48.38558400000056
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 0,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 48.246250000000146
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 1,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.35099999999966
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 2,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.47345899999982
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 3,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 48.99724999999944
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 4,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.990084000000024
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 5,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 49.51408300000003
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 6,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 49.65099999999984
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 7,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 48.866250000000036
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 8,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.998499999999694
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 9,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 49.50670799999989
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 10,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 49.877707999999984
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 11,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 49.81458300000031
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 12,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.87079199999971
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 13,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 48.7338749999999
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 14,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.54845800000021
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 15,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.67729099999997
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 16,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 48.99237499999981
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 17,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.76195899999948
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 18,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 50.22008300000016
+    },
+    {
+      "scenario": "admin-refresh",
+      "index": 19,
+      "warmup": false,
+      "success": true,
+      "requests": [
+        {
+          "resource": "list",
+          "outcome": "success",
+          "responseBytes": 482,
+          "httpStatus": 200
+        },
+        {
+          "resource": "detail",
+          "outcome": "success",
+          "responseBytes": 497,
+          "httpStatus": 200
+        }
+      ],
+      "durationMs": 49.270041999999194
+    }
+  ],
+  "summary": {
+    "focus-only": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 40,
+      "cancelled": 0,
+      "responseBytes": 18740,
+      "medianMs": 3.554374999999993,
+      "p95Ms": 4.597582999999986
+    },
+    "active-focus-overlap": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 80,
+      "cancelled": 40,
+      "responseBytes": 31683,
+      "medianMs": 50.90981249999993,
+      "p95Ms": 58.862708999999995
+    },
+    "focus-active-overlap": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 80,
+      "cancelled": 40,
+      "responseBytes": 37480,
+      "medianMs": 49.71529150000015,
+      "p95Ms": 51.74483400000008
+    },
+    "admin-refresh": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 40,
+      "cancelled": 0,
+      "responseBytes": 19580,
+      "medianMs": 49.84614550000015,
+      "p95Ms": 50.990084000000024
+    }
+  },
+  "checks": [
+    "all employee reads preserve 99000 available and SUBMITTED claim",
+    "admin 20 refreshes, 320/390/768px no overflow, no pageerror, no writes"
+  ],
+  "cleanupErrors": [],
+  "preserved": true
+}
