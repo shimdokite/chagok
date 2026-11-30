@@ -232,3 +232,21 @@ it("records actual tRPC-wrapped network timeout separately from general failures
   expect(metrics).toEqual([expect.objectContaining({ status: "timeout" })]);
   expect(controller.state.status).toBe("error");
 });
+
+it("recovers from offline validation with the retained token and a fresh server check", async () => {
+  const { controller, ports, stored, metrics } = fixture();
+  const validate = ports.api.session;
+  ports.api.session = async () => {
+    throw new TypeError("offline");
+  };
+  await controller.restore("startup");
+  expect(controller.state).toMatchObject({ status: "error", retry: "restore" });
+  expect(stored()).toBe(response.token);
+  ports.api.session = validate;
+  await controller.restore("retry");
+  expect(controller.state.status).toBe("authenticated");
+  expect(metrics).toEqual([
+    expect.objectContaining({ status: "failure", trigger: "startup" }),
+    expect.objectContaining({ status: "success", trigger: "retry" }),
+  ]);
+});

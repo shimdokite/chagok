@@ -1,0 +1,40 @@
+(node:43830) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:43830) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/api/src/auth/store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/api/package.json.
+(node:43830) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/contracts/src/benefits.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/contracts/package.json.
+(node:43830) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/apps/mobile/src/auth/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/apps/mobile/package.json.
+{
+  "runId": "day-07-1796015705962",
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once"
+  ],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n1 !== 0\n",
+    "alerts": [
+      ""
+    ]
+  },
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 79.44008299999996,
+      "p95Ms": 79.44008299999996
+    },
+    "browser-offline-retry": {
+      "attempts": 1,
+      "successes": 0,
+      "medianMs": null,
+      "p95Ms": null
+    }
+  }
+}

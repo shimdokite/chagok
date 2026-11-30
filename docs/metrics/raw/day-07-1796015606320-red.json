@@ -1,0 +1,11 @@
+{
+  "runId": "day-07-1796015606320-red",
+  "samples": [],
+  "checks": [],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '증빙을 다시 확인해 주세요.'\n"
+  },
+  "preserved": true,
+  "summary": {}
+}

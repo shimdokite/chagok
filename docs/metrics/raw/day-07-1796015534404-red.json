@@ -1,0 +1,11 @@
+{
+  "runId": "day-07-1796015534404-red",
+  "samples": [],
+  "checks": [],
+  "failure": {
+    "name": "TimeoutError",
+    "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('사용 월')\u001b[22m\n"
+  },
+  "preserved": true,
+  "summary": {}
+}

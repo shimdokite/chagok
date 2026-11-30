@@ -1,0 +1,12 @@
+{
+  "runId": "day-07-1796015891816",
+  "measuredAt": "2026-11-30T05:18:23.331Z",
+  "node": "v25.0.0",
+  "os": "darwin 27.2.0 arm64",
+  "browser": "Chrome headless, 390x844",
+  "server": "Next development, loopback, PostgreSQL 18.6",
+  "timing": "performance.now; recovery call to verified state; excludes injected outage and user wait",
+  "scenarios": "synthetic local session; offline injected at port/browser; responses discarded after real DB commit",
+  "red": false,
+  "preserved": true
+}

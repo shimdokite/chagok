@@ -1,0 +1,229 @@
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+ ❯ apps/mobile/src/bridge/claim-host.test.ts (16 tests | 2 failed) 35ms
+   × blocks invalid or expired session expiry invalid 5ms
+   × blocks invalid or expired session expiry  1ms
+ ❯ apps/web/src/components/admin/client.test.ts (8 tests | 8 failed) 5044ms
+   × preserves HTTP 401 for non-JSON error pages 27ms
+   × preserves HTTP 403 for non-JSON error pages 1ms
+   × preserves HTTP 503 for non-JSON error pages 1ms
+   × does not expose proxy or network implementation details 1ms
+   × marks a failed write as uncertain without sending it again 1ms
+   × bounds response body loading to eight seconds and allows a subsequent retry 5006ms
+   × keeps caller cancellation separate and rejects a late successful response 2ms
+   × handles malformed success data and keeps useful validation messages 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/mobile/src/bridge/claim-host.test.ts > blocks invalid or expired session expiry invalid
+AssertionError: expected { scope: 'a:c:invalid', mode: 'live' } to deeply equal { scope: null, mode: 'unavailable' }
+
+- Expected
++ Received
+
+  {
+-   "mode": "unavailable",
+-   "scope": null,
++   "mode": "live",
++   "scope": "a:c:invalid",
+  }
+
+ ❯ apps/mobile/src/bridge/claim-host.test.ts:325:7
+    323|         session: { user: { id: "a", companyId: "c" }, expiresAt },
+    324|       }),
+    325|     ).toEqual({ scope: null, mode: "unavailable" });
+       |       ^
+    326|   },
+    327| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  apps/mobile/src/bridge/claim-host.test.ts > blocks invalid or expired session expiry 
+AssertionError: expected { scope: 'a:c:', mode: 'live' } to deeply equal { scope: null, mode: 'unavailable' }
+
+- Expected
++ Received
+
+  {
+-   "mode": "unavailable",
+-   "scope": null,
++   "mode": "live",
++   "scope": "a:c:",
+  }
+
+ ❯ apps/mobile/src/bridge/claim-host.test.ts:325:7
+    323|         session: { user: { id: "a", companyId: "c" }, expiresAt },
+    324|       }),
+    325|     ).toEqual({ scope: null, mode: "unavailable" });
+       |       ^
+    326|   },
+    327| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > preserves HTTP 401 for non-JSON error pages
+AssertionError: expected SyntaxError: Unexpected token '<', "<html… to match object { status: 401 }
+
+- Expected
++ Received
+
+- {
+-   "status": 401,
++ SyntaxError {
++   "message": "Unexpected token '<', \"<html>prox\"... is not valid JSON",
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:16:33
+     14|       async () => new Response("<html>proxy error</html>", { status }),
+     15|     );
+     16|     await expect(adminRequest()).rejects.toMatchObject({ status });
+       |                                 ^
+     17|   },
+     18| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > preserves HTTP 403 for non-JSON error pages
+AssertionError: expected SyntaxError: Unexpected token '<', "<html… to match object { status: 403 }
+
+- Expected
++ Received
+
+- {
+-   "status": 403,
++ SyntaxError {
++   "message": "Unexpected token '<', \"<html>prox\"... is not valid JSON",
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:16:33
+     14|       async () => new Response("<html>proxy error</html>", { status }),
+     15|     );
+     16|     await expect(adminRequest()).rejects.toMatchObject({ status });
+       |                                 ^
+     17|   },
+     18| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > preserves HTTP 503 for non-JSON error pages
+AssertionError: expected SyntaxError: Unexpected token '<', "<html… to match object { status: 503 }
+
+- Expected
++ Received
+
+- {
+-   "status": 503,
++ SyntaxError {
++   "message": "Unexpected token '<', \"<html>prox\"... is not valid JSON",
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:16:33
+     14|       async () => new Response("<html>proxy error</html>", { status }),
+     15|     );
+     16|     await expect(adminRequest()).rejects.toMatchObject({ status });
+       |                                 ^
+     17|   },
+     18| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > does not expose proxy or network implementation details
+AssertionError: expected TypeError: internal address and transport… to match object { status: +0, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "message": "연결을 확인하고 다시 시도해 주세요.",
+-   "status": 0,
++ TypeError {
++   "message": "internal address and transport details",
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:23:31
+     21|     throw new TypeError("internal address and transport details");
+     22|   });
+     23|   await expect(adminRequest()).rejects.toMatchObject({
+       |                               ^
+     24|     status: 0,
+     25|     message: "연결을 확인하고 다시 시도해 주세요.",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > marks a failed write as uncertain without sending it again
+AssertionError: expected TypeError: offline to match object { status: +0, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "message": "처리 결과를 확인하지 못했어요. 다시 확인한 뒤 같은 내용으로 재시도해 주세요.",
+-   "status": 0,
++ TypeError {
++   "message": "offline",
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:34:55
+     32|     throw new TypeError("offline");
+     33|   });
+     34|   await expect(adminRequest("", { action: "decide" })).rejects.toMatch…
+       |                                                       ^
+     35|     status: 0,
+     36|     message:
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > bounds response body loading to eight seconds and allows a subsequent retry
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ apps/web/src/components/admin/client.test.ts:41:1
+     39|   expect(writes).toBe(1);
+     40| });
+     41| it("bounds response body loading to eight seconds and allows a subsequ…
+       | ^
+     42|   vi.useFakeTimers();
+     43|   vi.stubGlobal("fetch", async (_url: string, options: RequestInit) =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > keeps caller cancellation separate and rejects a late successful response
+AssertionError: promise resolved "{ stale: true }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "stale": true,
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:75:4
+     73|   await expect(
+     74|     adminRequest("", undefined, controller.signal),
+     75|   ).rejects.toMatchObject({ name: "AbortError" });
+       |    ^
+     76| });
+     77| it("handles malformed success data and keeps useful validation message…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > handles malformed success data and keeps useful validation messages
+AssertionError: expected SyntaxError: Unexpected token 'o', "not j… to be an instance of AdminError
+ ❯ apps/web/src/components/admin/client.test.ts:79:31
+     77| it("handles malformed success data and keeps useful validation message…
+     78|   vi.stubGlobal("fetch", async () => new Response("not json"));
+     79|   await expect(adminRequest()).rejects.toBeInstanceOf(AdminError);
+       |                               ^
+     80|   vi.stubGlobal("fetch", async () =>
+     81|     Response.json({ message: "반려 사유를 확인해 주세요." }, { status: 400 }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 14 passed (24)
+   Start at  14:09:32
+   Duration  5.34s (tests 95%, transform 3%, import 2%)
+

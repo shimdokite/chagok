@@ -1,0 +1,69 @@
+(node:52903) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52903) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/api/src/auth/store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/api/package.json.
+(node:52903) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/contracts/src/benefits.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/contracts/package.json.
+(node:52903) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/apps/mobile/src/auth/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/apps/mobile/package.json.
+checkpoint 0 0
+checkpoint 1 1
+checkpoint 2 1
+checkpoint 3 1
+checkpoint 4 3
+checkpoint 5 3
+checkpoint 6 33
+{
+  "runId": "day-07-1796016215867",
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once",
+    "shared-cookie account change clears former reviewer reason",
+    "uncertain write locks opposite decision and exact reason until server settlement",
+    "offline and 8s timeout recover through explicit retry",
+    "actual HTTP 401 clears protected list and detail",
+    "10 rounds each: session recovery, single claim, stable review audit and allowance"
+  ],
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 69.96787499999982,
+      "p95Ms": 69.96787499999982
+    },
+    "browser-offline-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 44.07616699999926,
+      "p95Ms": 44.07616699999926
+    },
+    "browser-timeout-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 56.94037500000195,
+      "p95Ms": 56.94037500000195
+    },
+    "session-offline-retry": {
+      "attempts": 10,
+      "successes": 10,
+      "medianMs": 5.186374999999316,
+      "p95Ms": 12.33100000000195
+    },
+    "claim-lost-response-retry": {
+      "attempts": 10,
+      "successes": 10,
+      "medianMs": 7.786812500000451,
+      "p95Ms": 17.956249999999272
+    },
+    "decision-lost-response-retry": {
+      "attempts": 10,
+      "successes": 10,
+      "medianMs": 17.594812499999534,
+      "p95Ms": 22.585833000001003
+    }
+  }
+}

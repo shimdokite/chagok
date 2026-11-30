@@ -1,0 +1,95 @@
+{
+  "runId": "day-07-1796016134641",
+  "samples": [
+    {
+      "scenario": "browser-write-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 123.722667
+    },
+    {
+      "scenario": "browser-offline-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 44.28758299999936
+    },
+    {
+      "scenario": "browser-timeout-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 51.681000000000495
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 14.103624999999738
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 19.608499999998457
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 0,
+      "success": false,
+      "durationMs": 45.01145800000086
+    }
+  ],
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once",
+    "shared-cookie account change clears former reviewer reason",
+    "uncertain write locks opposite decision and exact reason until server settlement",
+    "offline and 8s timeout recover through explicit retry",
+    "actual HTTP 401 clears protected list and detail"
+  ],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 100000\n",
+    "alerts": [
+      "로그인이 만료됐어요. 다시 로그인해 주세요.다시 확인"
+    ]
+  },
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 123.722667,
+      "p95Ms": 123.722667
+    },
+    "browser-offline-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 44.28758299999936,
+      "p95Ms": 44.28758299999936
+    },
+    "browser-timeout-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 51.681000000000495,
+      "p95Ms": 51.681000000000495
+    },
+    "session-offline-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 14.103624999999738,
+      "p95Ms": 14.103624999999738
+    },
+    "claim-lost-response-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 19.608499999998457,
+      "p95Ms": 19.608499999998457
+    },
+    "decision-lost-response-retry": {
+      "attempts": 1,
+      "successes": 0,
+      "medianMs": null,
+      "p95Ms": null
+    }
+  }
+}

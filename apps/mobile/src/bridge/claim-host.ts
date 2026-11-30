@@ -39,6 +39,7 @@ export function claimAccess(state: AuthState): Access {
   if (
     !usable ||
     !state.session ||
+    !Number.isFinite(Date.parse(state.session.expiresAt)) ||
     Date.parse(state.session.expiresAt) <= Date.now()
   )
     return { scope: null, mode: "unavailable" };

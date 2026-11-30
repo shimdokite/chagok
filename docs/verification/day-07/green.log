@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+
+ Test Files  4 passed (4)
+      Tests  51 passed (51)
+   Start at  14:09:58
+   Duration  262ms (import 46%, tests 27%, transform 23%, worker 4%)
+

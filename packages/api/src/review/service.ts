@@ -119,7 +119,11 @@ export function createReviewService(db: PrismaClient) {
               code: "NOT_FOUND",
               message: "신청 내역을 찾을 수 없어요.",
             });
-          return { company, claim: serialize(claim, userId) };
+          return {
+            company,
+            claim: serialize(claim, userId),
+            reviewerId: userId,
+          };
         },
         { isolationLevel: "RepeatableRead" },
       );

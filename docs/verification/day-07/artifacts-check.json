@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "protectedFiles": 43,
+  "protectedHashesEqual": true,
+  "newLearningExists": true,
+  "learningQuestionCount": 5,
+  "learningAnswerSentences": 15,
+  "relativeLinksValid": true,
+  "learningTracked": false,
+  "learningStaged": false,
+  "learningBranchDiff": false,
+  "learningIgnored": true,
+  "metricsRecomputed": true,
+  "finalRecovery": "33/33",
+  "draftSectionsValid": true,
+  "gitDiffCheck": "passed",
+  "note": "Existing latest drafts intentionally replaced; initial versions backed up in /tmp. No commit/push/PR. Initial document checker split nested headings incorrectly; fixed to match numbered level-three headings."
+}
