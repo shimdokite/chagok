@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-30",
+  "buildId": "MZV8a70CRgZD4H3DwRCoH",
+  "terminalExitCode": "0 reported by user",
+  "log": "build-turbopack-terminal.log",
+  "manifest": {
+    "/_global-error/page": "app/_global-error/page.js",
+    "/_not-found/page": "app/_not-found/page.js",
+    "/admin/page": "app/admin/page.js",
+    "/api/admin/route": "app/api/admin/route.js",
+    "/api/receipts/route": "app/api/receipts/route.js",
+    "/api/trpc/[trpc]/route": "app/api/trpc/[trpc]/route.js",
+    "/apply/page": "app/apply/page.js",
+    "/page": "app/page.js"
+  },
+  "manifestOutputsExist": true,
+  "cssFiles": [
+    {
+      "path": "static/chunks/3ogjl-ivhhcxd.css",
+      "bytes": 16767
+    }
+  ],
+  "sourceAndConfigHashesEqual": 175,
+  "protectedFilesRestoredOrPreserved": 44,
+  "nextEnvGeneratedHash": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+  "nextEnvOriginalRestored": true
+}
