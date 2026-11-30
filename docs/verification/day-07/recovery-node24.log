@@ -1,0 +1,68 @@
+(node:51779) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51779) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/api/src/auth/store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/api/package.json.
+(node:51779) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/contracts/src/benefits.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/contracts/package.json.
+(node:51779) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/apps/mobile/src/auth/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/apps/mobile/package.json.
+{
+  "runId": "day-07-1796016134641",
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once",
+    "shared-cookie account change clears former reviewer reason",
+    "uncertain write locks opposite decision and exact reason until server settlement",
+    "offline and 8s timeout recover through explicit retry",
+    "actual HTTP 401 clears protected list and detail"
+  ],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 100000\n",
+    "alerts": [
+      "로그인이 만료됐어요. 다시 로그인해 주세요.다시 확인"
+    ]
+  },
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 123.722667,
+      "p95Ms": 123.722667
+    },
+    "browser-offline-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 44.28758299999936,
+      "p95Ms": 44.28758299999936
+    },
+    "browser-timeout-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 51.681000000000495,
+      "p95Ms": 51.681000000000495
+    },
+    "session-offline-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 14.103624999999738,
+      "p95Ms": 14.103624999999738
+    },
+    "claim-lost-response-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 19.608499999998457,
+      "p95Ms": 19.608499999998457
+    },
+    "decision-lost-response-retry": {
+      "attempts": 1,
+      "successes": 0,
+      "medianMs": null,
+      "p95Ms": null
+    }
+  }
+}

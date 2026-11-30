@@ -1,0 +1,31 @@
+{
+  "runId": "day-07-1796015843607",
+  "samples": [
+    {
+      "scenario": "browser-write-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 73.54354199999989
+    }
+  ],
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once"
+  ],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '다른 담당자에게 넘기지 않을 사유'\n- ''\n",
+    "alerts": [
+      ""
+    ]
+  },
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 73.54354199999989,
+      "p95Ms": 73.54354199999989
+    }
+  }
+}

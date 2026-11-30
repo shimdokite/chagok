@@ -1,0 +1,251 @@
+{
+  "runId": "day-07-1796017197175",
+  "samples": [
+    {
+      "scenario": "browser-write-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 78.03062499999942
+    },
+    {
+      "scenario": "browser-offline-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 43.224458999997296
+    },
+    {
+      "scenario": "browser-timeout-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 39.627292000001034
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 7.311874999999418
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 18.39904199999728
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 22.146708000000217
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 1,
+      "success": true,
+      "durationMs": 6.109416999999667
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 1,
+      "success": true,
+      "durationMs": 13.235250000001543
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 1,
+      "success": true,
+      "durationMs": 19.117708999998285
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 2,
+      "success": true,
+      "durationMs": 5.819500000001426
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 2,
+      "success": true,
+      "durationMs": 8.701249999998254
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 2,
+      "success": true,
+      "durationMs": 17.677292000000307
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 3,
+      "success": true,
+      "durationMs": 5.434832999999344
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 3,
+      "success": true,
+      "durationMs": 7.96875
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 3,
+      "success": true,
+      "durationMs": 16.8773340000007
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 4,
+      "success": true,
+      "durationMs": 5.393125000002328
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 4,
+      "success": true,
+      "durationMs": 9.123833000001468
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 4,
+      "success": true,
+      "durationMs": 18.026207999999315
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 5,
+      "success": true,
+      "durationMs": 6.198874999998225
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 5,
+      "success": true,
+      "durationMs": 55.838832999997976
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 5,
+      "success": true,
+      "durationMs": 40.411707999999635
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 6,
+      "success": true,
+      "durationMs": 10.605374999999185
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 6,
+      "success": true,
+      "durationMs": 17.52954200000022
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 6,
+      "success": true,
+      "durationMs": 38.40333299999838
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 7,
+      "success": true,
+      "durationMs": 10.676415999998426
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 7,
+      "success": true,
+      "durationMs": 16.520375000000058
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 7,
+      "success": true,
+      "durationMs": 43.65637499999866
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 8,
+      "success": true,
+      "durationMs": 10.51362500000323
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 8,
+      "success": true,
+      "durationMs": 18.6806660000002
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 8,
+      "success": true,
+      "durationMs": 43.249542000001384
+    },
+    {
+      "scenario": "session-offline-retry",
+      "index": 9,
+      "success": true,
+      "durationMs": 11.850125000000844
+    },
+    {
+      "scenario": "claim-lost-response-retry",
+      "index": 9,
+      "success": true,
+      "durationMs": 18.592749999999796
+    },
+    {
+      "scenario": "decision-lost-response-retry",
+      "index": 9,
+      "success": true,
+      "durationMs": 23.598666999998386
+    }
+  ],
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once",
+    "shared-cookie account change clears former reviewer reason",
+    "uncertain write locks opposite decision and exact reason until server settlement",
+    "offline and 8s timeout recover through explicit retry",
+    "actual HTTP 401 clears protected list and detail",
+    "10 rounds each: session recovery, single claim, stable review audit and allowance"
+  ],
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 78.03062499999942,
+      "p95Ms": 78.03062499999942
+    },
+    "browser-offline-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 43.224458999997296,
+      "p95Ms": 43.224458999997296
+    },
+    "browser-timeout-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 39.627292000001034,
+      "p95Ms": 39.627292000001034
+    },
+    "session-offline-retry": {
+      "attempts": 10,
+      "successes": 10,
+      "medianMs": 6.755374999998821,
+      "p95Ms": 11.850125000000844
+    },
+    "claim-lost-response-retry": {
+      "attempts": 10,
+      "successes": 10,
+      "medianMs": 17.02495850000014,
+      "p95Ms": 55.838832999997976
+    },
+    "decision-lost-response-retry": {
+      "attempts": 10,
+      "successes": 10,
+      "medianMs": 22.8726874999993,
+      "p95Ms": 43.65637499999866
+    }
+  }
+}

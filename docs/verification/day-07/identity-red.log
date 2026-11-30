@@ -1,0 +1,56 @@
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+ ❯ packages/api/src/review/service.integration.test.ts (11 tests | 1 failed) 261ms
+   ❯ 담당자 검토 실제 DB (11)
+     × 상세 응답은 검증된 현재 담당자를 구분한다 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/api/src/review/service.integration.test.ts > 담당자 검토 실제 DB > 상세 응답은 검증된 현재 담당자를 구분한다
+AssertionError: expected { company: { …(3) }, claim: { …(13) } } to match object { Object (reviewerId) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reviewerId": "962ad99c-6417-4bfa-94c6-7a37c83b9e97",
++   "claim": {
++     "amount": 15000,
++     "applicantLabel": "직원 6770cb92",
++     "category": "도서비",
++     "hasReceipt": false,
++     "id": "fbf96c17-0bfe-4e3e-ac94-2937f8f432e4",
++     "isOwn": false,
++     "rejectionReason": null,
++     "reviewedAt": null,
++     "reviewedBy": null,
++     "status": "SUBMITTED",
++     "submittedAt": "2026-11-30T05:17:10.565Z",
++     "title": "검토 테스트",
++     "usedOn": "2026-11-12",
++   },
++   "company": {
++     "id": "a552d593-54b1-4582-996d-9a37040b33e0",
++     "isSample": true,
++     "name": "검토 회사",
++   },
+  }
+
+ ❯ packages/api/src/review/service.integration.test.ts:85:52
+     83|   it("상세 응답은 검증된 현재 담당자를 구분한다", async () => {
+     84|     const row = await claim();
+     85|     expect(await service.detail(users[1], row.id)).toMatchObject({
+       |                                                    ^
+     86|       reviewerId: users[1],
+     87|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  14:17:10
+   Duration  680ms (tests 48%, import 38%, transform 12%, worker 1%)
+

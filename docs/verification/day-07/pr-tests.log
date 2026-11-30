@@ -1,0 +1,299 @@
+PR verification Node v24.22.3
+
+> chagok@0.1.0 pretest
+> npm run style:check
+
+
+> chagok@0.1.0 style:check
+> node scripts/check-function-spacing.mjs
+
+코드 간격: 151개 파일 검사, 위반 0건
+
+> chagok@0.1.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+ ❯ packages/api/src/benefits/create-claim.integration.test.ts (15 tests | 15 failed) 441ms
+   ❯ 신청 생성 실제 DB (15)
+     × rejects company changes after opening the form inside the write lock 337ms
+     × 서버 소속과 SUBMITTED로 저장하고 기존 조회에서 확인한다 10ms
+     × 무세션, 위조, 만료, 로그아웃 및 무소속은 저장하지 않는다 16ms
+     × 회사/사용자/상태 위조와 잘못된 입력은 저장하지 않는다 14ms
+     × 저장 불가능한 문자는 BAD_REQUEST이며 정상 이모지는 재전송할 수 있다 3ms
+     × 다른 회사 정책은 사용하지 않고 없는 월/미지원 항목을 거부한다 2ms
+     × 대기/승인만 차감하고 사용월 경계와 정확한 잔액을 적용한다 1ms
+     × 한도가 0원이면 양수 신청을 거부한다 5ms
+     × 연말 사용일은 제출일과 무관하게 해당 월 정책을 쓴다 3ms
+     × 같은 키/정규화 입력은 정책 변경 및 잔액 소진 후에도 기존 id를 반환한다 3ms
+     × 같은 키의 다른 내용은 거부하고 기존 신청을 보존한다 5ms
+     × 동일 키의 동시 재전송 8개는 한 건만 저장한다 3ms
+     × 서로 다른 키의 동시 요청 8개도 월 한도를 넘지 않는다 14ms
+     × 다른 사용자 같은 키는 별도로 저장하고 같은 회사 동료의 한도도 분리한다 3ms
+     × DB unique 제약도 동일 사용자 요청 키 중복을 차단한다 3ms
+ ❯ packages/api/src/receipts/receipts.integration.test.ts (11 tests | 11 failed) 177ms
+   ❯ private receipt storage and claim ownership (11)
+     × authenticates before reading, rejects company changes, and returns only public metadata 119ms
+     × rejects a genuinely expired database session before creating an attachment 4ms
+     × rejects a real membership change before upload 4ms
+     × rejects a real membership change during body upload 5ms
+     × links once, returns an identical retry, and rejects changed or foreign attachments 12ms
+     × rejects foreign company, unfinished, missing and expired attachments 3ms
+     × serializes two claims for the same attachment 2ms
+     × records the storage location and cleans only objects in the selected store 3ms
+     × cleans at 24h, preserves linked and younger files, and retries failed deletion 4ms
+     × tracks partial storage failures for cleanup instead of completing the attachment 3ms
+     × cleanup and a claim never delete a linked object 3ms
+ ❯ packages/api/src/benefits/benefits.integration.test.ts (1 test | 1 failed) 141ms
+   × DB 소속·월·페이지·실제 세션·seed 재실행을 검증한다 139ms
+ ❯ packages/api/src/review/service.integration.test.ts (11 tests | 11 skipped) 119ms
+ ❯ packages/api/src/auth/store.integration.test.ts (1 test | 1 failed) 114ms
+   × PostgreSQL enforces one user under concurrent login and revokes sessions 113ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/api/src/review/service.integration.test.ts > 담당자 검토 실제 DB
+PrismaClientKnownRequestError: 
+Invalid `db.user.create()` invocation in
+/Users/doyeon/Desktop/chagok/packages/api/src/review/service.integration.test.ts:39:24
+
+  36 service = createReviewService(db);
+  37 for (let i = 0; i < 5; i++) {
+  38   users.push(
+→ 39     (await db.user.create(
+connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ packages/api/src/review/service.integration.test.ts:39:10
+     37|     for (let i = 0; i < 5; i++) {
+     38|       users.push(
+     39|         (await db.user.create({ data: { googleSub: `${prefix}-${i}` } …
+       |          ^
+     40|       );
+     41|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/56]⎯
+
+ FAIL  packages/api/src/review/service.integration.test.ts > 담당자 검토 실제 DB
+PrismaClientKnownRequestError: 
+Invalid `db.user.deleteMany()` invocation in
+/Users/doyeon/Desktop/chagok/packages/api/src/review/service.integration.test.ts:76:19
+
+  73 });
+  74 afterAll(async () => {
+  75   if (!db) return;
+→ 76   await db.user.deleteMany(
+connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ packages/api/src/review/service.integration.test.ts:76:5
+     74|   afterAll(async () => {
+     75|     if (!db) return;
+     76|     await db.user.deleteMany({ where: { id: { in: users } } });
+       |     ^
+     77|     await db.company.deleteMany({
+     78|       where: { id: { in: [companyId, otherCompanyId].filter(Boolean) }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/56]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/api/src/auth/store.integration.test.ts > PostgreSQL enforces one user under concurrent login and revokes sessions
+PrismaClientKnownRequestError: 
+Invalid `db.user.deleteMany()` invocation in
+/Users/doyeon/Desktop/chagok/packages/api/src/auth/store.integration.test.ts:51:21
+
+  48     code: "UNAUTHORIZED",
+  49   });
+  50 } finally {
+→ 51   await db.user.deleteMany(
+connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ packages/api/src/auth/store.integration.test.ts:51:7
+     49|       });
+     50|     } finally {
+     51|       await db.user.deleteMany({ where: { googleSub: sub } });
+       |       ^
+     52|       await db.$disconnect();
+     53|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/56]⎯
+
+ FAIL  packages/api/src/benefits/benefits.integration.test.ts > DB 소속·월·페이지·실제 세션·seed 재실행을 검증한다
+PrismaClientKnownRequestError: 
+Invalid `db.user.deleteMany()` invocation in
+/Users/doyeon/Desktop/chagok/packages/api/src/benefits/benefits.integration.test.ts:188:21
+
+  185     caller(b.token).benefits.history({ month: "2026-11" }),
+  186   ).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  187 } finally {
+→ 188   await db.user.deleteMany(
+connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ packages/api/src/benefits/benefits.integration.test.ts:188:7
+    186|       ).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    187|     } finally {
+    188|       await db.user.deleteMany({
+       |       ^
+    189|         where: { id: { in: users }, googleSub: { startsWith: prefix } …
+    190|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/56]⎯
+
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > rejects company changes after opening the form inside the write lock
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 서버 소속과 SUBMITTED로 저장하고 기존 조회에서 확인한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 무세션, 위조, 만료, 로그아웃 및 무소속은 저장하지 않는다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 회사/사용자/상태 위조와 잘못된 입력은 저장하지 않는다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 저장 불가능한 문자는 BAD_REQUEST이며 정상 이모지는 재전송할 수 있다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 다른 회사 정책은 사용하지 않고 없는 월/미지원 항목을 거부한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 대기/승인만 차감하고 사용월 경계와 정확한 잔액을 적용한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 한도가 0원이면 양수 신청을 거부한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 연말 사용일은 제출일과 무관하게 해당 월 정책을 쓴다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 같은 키/정규화 입력은 정책 변경 및 잔액 소진 후에도 기존 id를 반환한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 같은 키의 다른 내용은 거부하고 기존 신청을 보존한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 동일 키의 동시 재전송 8개는 한 건만 저장한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 서로 다른 키의 동시 요청 8개도 월 한도를 넘지 않는다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 다른 사용자 같은 키는 별도로 저장하고 같은 회사 동료의 한도도 분리한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > DB unique 제약도 동일 사용자 요청 키 중복을 차단한다
+Error: connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ PrismaPgAdapter.startTransaction node_modules/@prisma/adapter-pg/dist/index.mjs:708:18
+ ❯ #i node_modules/@prisma/client-engine-runtime/src/transaction-manager/transaction-manager.ts:219:33
+ ❯ gr.startTransaction node_modules/@prisma/client-engine-runtime/src/transaction-manager/transaction-manager.ts:141:12
+ ❯ e.startTransaction node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:93:18
+ ❯ yr.transaction node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:448:18
+ ❯ Proxy._transactionWithCallback node_modules/@prisma/client/src/runtime/getPrismaClient.ts:847:16
+ ❯ Object.signIn packages/api/src/auth/service.ts:54:20
+     52|       const token = randomBytes(32).toString("hex");
+     53|       const expiresAt = new Date(now() + 7 * 24 * 60 * 60 * 1000);
+     54|       const user = await store.createSession(
+       |                    ^
+     55|         identity.sub,
+     56|         hashToken(token),
+ ❯ packages/api/src/benefits/create-claim.integration.test.ts:63:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/56]⎯
+
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > rejects company changes after opening the form inside the write lock
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 서버 소속과 SUBMITTED로 저장하고 기존 조회에서 확인한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 무세션, 위조, 만료, 로그아웃 및 무소속은 저장하지 않는다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 회사/사용자/상태 위조와 잘못된 입력은 저장하지 않는다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 저장 불가능한 문자는 BAD_REQUEST이며 정상 이모지는 재전송할 수 있다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 다른 회사 정책은 사용하지 않고 없는 월/미지원 항목을 거부한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 대기/승인만 차감하고 사용월 경계와 정확한 잔액을 적용한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 한도가 0원이면 양수 신청을 거부한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 연말 사용일은 제출일과 무관하게 해당 월 정책을 쓴다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 같은 키/정규화 입력은 정책 변경 및 잔액 소진 후에도 기존 id를 반환한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 같은 키의 다른 내용은 거부하고 기존 신청을 보존한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 동일 키의 동시 재전송 8개는 한 건만 저장한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 서로 다른 키의 동시 요청 8개도 월 한도를 넘지 않는다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > 다른 사용자 같은 키는 별도로 저장하고 같은 회사 동료의 한도도 분리한다
+ FAIL  packages/api/src/benefits/create-claim.integration.test.ts > 신청 생성 실제 DB > DB unique 제약도 동일 사용자 요청 키 중복을 차단한다
+PrismaClientKnownRequestError: 
+Invalid `db.user.deleteMany()` invocation in
+/Users/doyeon/Desktop/chagok/packages/api/src/benefits/create-claim.integration.test.ts:87:21
+
+  84   }
+  85 });
+  86 afterEach(async () => {
+→ 87   await db.user.deleteMany(
+connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ packages/api/src/benefits/create-claim.integration.test.ts:87:7
+     85|     });
+     86|     afterEach(async () => {
+     87|       await db.user.deleteMany({
+       |       ^
+     88|         where: { googleSub: { startsWith: prefix } },
+     89|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/56]⎯
+
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > authenticates before reading, rejects company changes, and returns only public metadata
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects a genuinely expired database session before creating an attachment
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects a real membership change before upload
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects a real membership change during body upload
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > links once, returns an identical retry, and rejects changed or foreign attachments
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects foreign company, unfinished, missing and expired attachments
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > serializes two claims for the same attachment
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > records the storage location and cleans only objects in the selected store
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > cleans at 24h, preserves linked and younger files, and retries failed deletion
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > tracks partial storage failures for cleanup instead of completing the attachment
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > cleanup and a claim never delete a linked object
+Error: connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ PrismaPgAdapter.startTransaction node_modules/@prisma/adapter-pg/dist/index.mjs:708:18
+ ❯ #i node_modules/@prisma/client-engine-runtime/src/transaction-manager/transaction-manager.ts:219:33
+ ❯ gr.startTransaction node_modules/@prisma/client-engine-runtime/src/transaction-manager/transaction-manager.ts:141:12
+ ❯ e.startTransaction node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:93:18
+ ❯ yr.transaction node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:448:18
+ ❯ Proxy._transactionWithCallback node_modules/@prisma/client/src/runtime/getPrismaClient.ts:847:16
+ ❯ Object.signIn packages/api/src/auth/service.ts:54:20
+     52|       const token = randomBytes(32).toString("hex");
+     53|       const expiresAt = new Date(now() + 7 * 24 * 60 * 60 * 1000);
+     54|       const user = await store.createSession(
+       |                    ^
+     55|         identity.sub,
+     56|         hashToken(token),
+ ❯ packages/api/src/receipts/receipts.integration.test.ts:82:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/56]⎯
+
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > authenticates before reading, rejects company changes, and returns only public metadata
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects a genuinely expired database session before creating an attachment
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects a real membership change before upload
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects a real membership change during body upload
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > links once, returns an identical retry, and rejects changed or foreign attachments
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > rejects foreign company, unfinished, missing and expired attachments
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > serializes two claims for the same attachment
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > records the storage location and cleans only objects in the selected store
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > cleans at 24h, preserves linked and younger files, and retries failed deletion
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > tracks partial storage failures for cleanup instead of completing the attachment
+ FAIL  packages/api/src/receipts/receipts.integration.test.ts > private receipt storage and claim ownership > cleanup and a claim never delete a linked object
+PrismaClientKnownRequestError: 
+Invalid `db.claim.deleteMany()` invocation in
+/Users/doyeon/Desktop/chagok/packages/api/src/receipts/receipts.integration.test.ts:106:22
+
+  103   service = createReceiptService(db, localReceiptStorage(dir));
+  104 });
+  105 afterEach(async () => {
+→ 106   await db.claim.deleteMany(
+connect EPERM 127.0.0.1:55432 - Local (0.0.0.0:0)
+ ❯ vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ packages/api/src/receipts/receipts.integration.test.ts:106:7
+    104|     });
+    105|     afterEach(async () => {
+    106|       await db.claim.deleteMany({ where: { companyId } });
+       |       ^
+    107|       await db.attachment.deleteMany({ where: { companyId } });
+    108|       await db.user.deleteMany({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/56]⎯
+
+
+ Test Files  5 failed | 37 passed (42)
+      Tests  28 failed | 340 passed | 11 skipped (379)
+   Start at  14:38:57
+   Duration  10.37s (import 40%, tests 40%, transform 19%, worker 1%)
+
+    Isolate  42 workers spawned · ~118ms startup each (spawn + environment, per file)
+             at least ~2.37s faster with isolate: false — reuses workers across files instead of one per file
+

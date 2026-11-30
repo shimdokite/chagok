@@ -1,0 +1,26 @@
+Node v24.22.3
+
+> chagok@0.1.0 pretest
+> npm run style:check
+
+
+> chagok@0.1.0 style:check
+> node scripts/check-function-spacing.mjs
+
+코드 간격: 151개 파일 검사, 위반 0건
+
+> chagok@0.1.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+
+ Test Files  42 passed (42)
+      Tests  379 passed (379)
+   Start at  14:24:21
+   Duration  7.01s (tests 68%, import 27%, transform 3%, worker 1%)
+
+    Isolate  42 workers spawned · ~96ms startup each (spawn + environment, per file)
+             at least ~1.91s faster with isolate: false — reuses workers across files instead of one per file
+

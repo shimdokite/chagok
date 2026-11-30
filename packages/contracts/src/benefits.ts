@@ -127,4 +127,8 @@ export type ReviewList = {
   pendingCount: number;
   nextCursor: HistoryData["nextCursor"];
 };
-export type ReviewDetail = { company: Company; claim: ReviewItem };
+export type ReviewDetail = {
+  company: Company;
+  claim: ReviewItem;
+  reviewerId: string;
+};

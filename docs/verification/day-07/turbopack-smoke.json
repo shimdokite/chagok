@@ -1,0 +1,33 @@
+{
+  "node": "v24.22.3",
+  "server": "next start on loopback:3002",
+  "buildId": "MZV8a70CRgZD4H3DwRCoH",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "html": true
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "html": true
+    },
+    {
+      "path": "/apply",
+      "status": 200,
+      "html": true
+    },
+    {
+      "path": "/_next/static/chunks/3ogjl-ivhhcxd.css",
+      "status": 200,
+      "bytes": 16767
+    },
+    {
+      "path": "/api/admin?month=2026-11",
+      "status": 401,
+      "protected": true
+    }
+  ],
+  "mutations": false
+}

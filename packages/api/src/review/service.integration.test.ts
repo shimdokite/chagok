@@ -80,6 +80,16 @@ describe.skipIf(!database)("담당자 검토 실제 DB", () => {
     await db.$disconnect();
   });
 
+  it("상세 응답은 검증된 현재 담당자를 구분한다", async () => {
+    const row = await claim();
+    expect(await service.detail(users[1], row.id)).toMatchObject({
+      reviewerId: users[1],
+    });
+    expect(await service.detail(users[2], row.id)).toMatchObject({
+      reviewerId: users[2],
+    });
+  });
+
   it("직원과 미소속은 목록을 읽지 못하고 타사 상세는 숨긴다", async () => {
     const row = await claim();
     for (const userId of [users[0], users[4]]) {

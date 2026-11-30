@@ -313,3 +313,15 @@ it("correlates receipt ACK with origin, request, connection and scope, clears re
   );
   expect(journal.snapshot().samples.at(-1)?.delivery).toBe("aborted");
 });
+
+it.each(["invalid", "", "2000-01-01T00:00:00Z"])(
+  "blocks invalid or expired session expiry %s",
+  (expiresAt) => {
+    expect(
+      claimAccess({
+        status: "authenticated",
+        session: { user: { id: "a", companyId: "c" }, expiresAt },
+      }),
+    ).toEqual({ scope: null, mode: "unavailable" });
+  },
+);

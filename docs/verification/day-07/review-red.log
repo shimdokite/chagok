@@ -1,0 +1,113 @@
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+(node:44317) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 4)
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44317) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 7)
+ ❯ apps/web/src/components/admin/client.test.ts (10 tests | 2 failed) 35ms
+   × handles HTTP 401 before a stalled body can hide lost access 7ms
+   × handles HTTP 403 before a stalled body can hide lost access 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > handles HTTP 401 before a stalled body can hide lost access
+AssertionError: expected Error: 응답이 늦어지고 있어요. 잠시 후 다시 확인해 주세요. { status: +0 } to match object { status: 401 }
+
+- Expected
++ Received
+
+- {
+-   "status": 401,
++ AdminError {
++   "status": 0,
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:106:45
+    104|         }),
+    105|     }));
+    106|     const assertion = expect(adminRequest()).rejects.toMatchObject({ s…
+       |                                             ^
+    107|     await vi.advanceTimersByTimeAsync(8000);
+    108|     await assertion;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/web/src/components/admin/client.test.ts > handles HTTP 403 before a stalled body can hide lost access
+AssertionError: expected Error: 응답이 늦어지고 있어요. 잠시 후 다시 확인해 주세요. { status: +0 } to match object { status: 403 }
+
+- Expected
++ Received
+
+- {
+-   "status": 403,
++ AdminError {
++   "status": 0,
+  }
+
+ ❯ apps/web/src/components/admin/client.test.ts:106:45
+    104|         }),
+    105|     }));
+    106|     const assertion = expect(adminRequest()).rejects.toMatchObject({ s…
+       |                                             ^
+    107|     await vi.advanceTimersByTimeAsync(8000);
+    108|     await assertion;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+AssertionError: expected Error: 응답이 늦어지고 있어요. 잠시 후 다시 확인해 주세요. { status: +0 } to match object { status: 401 }
+ ❯ _Assertion.__VITEST_REJECTS__ node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33
+ ❯ _Assertion.propertyGetter node_modules/chai/index.js:1607:27
+ ❯ Object.proxyGetter [as get] node_modules/chai/index.js:1696:22
+ ❯ apps/web/src/components/admin/client.test.ts:106:45
+    104|         }),
+    105|     }));
+    106|     const assertion = expect(adminRequest()).rejects.toMatchObject({ s…
+       |                                             ^
+    107|     await vi.advanceTimersByTimeAsync(8000);
+    108|     await assertion;
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2886:64
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:1632:35
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:26
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3338:20
+
+This error originated in "apps/web/src/components/admin/client.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "handles HTTP 401 before a stalled body can hide lost access". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+AssertionError: expected Error: 응답이 늦어지고 있어요. 잠시 후 다시 확인해 주세요. { status: +0 } to match object { status: 403 }
+ ❯ _Assertion.__VITEST_REJECTS__ node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33
+ ❯ _Assertion.propertyGetter node_modules/chai/index.js:1607:27
+ ❯ Object.proxyGetter [as get] node_modules/chai/index.js:1696:22
+ ❯ apps/web/src/components/admin/client.test.ts:106:45
+    104|         }),
+    105|     }));
+    106|     const assertion = expect(adminRequest()).rejects.toMatchObject({ s…
+       |                                             ^
+    107|     await vi.advanceTimersByTimeAsync(8000);
+    108|     await assertion;
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2886:64
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:1632:35
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:26
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3338:20
+
+This error originated in "apps/web/src/components/admin/client.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "handles HTTP 403 before a stalled body can hide lost access". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+     Errors  2 errors
+   Start at  14:15:26
+   Duration  214ms (tests 41%, transform 41%, import 14%, worker 4%)
+

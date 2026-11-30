@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   currentMonth,
   statusLabels,
@@ -23,6 +23,8 @@ export function AdminReview({ clientId }: { clientId: string }) {
   const [selected, setSelected] = useState<string>();
   const [detail, setDetail] = useState<ReviewDetail>();
   const [reason, setReason] = useState("");
+  const [pendingDecision, setPendingDecision] = useState<ReviewDecisionInput>();
+  const reviewerId = useRef<string | undefined>(undefined);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [signedOut, setSignedOut] = useState(false);
@@ -35,6 +37,13 @@ export function AdminReview({ clientId }: { clientId: string }) {
   const claim = detail?.claim;
   const canReview = claim?.status === "SUBMITTED" && !claim.isOwn;
 
+  function selectClaim(id: string | undefined) {
+    setSelected(id);
+    setReason("");
+    setPendingDecision(undefined);
+    reviewerId.current = undefined;
+  }
+
   function report(error: unknown) {
     if (
       error instanceof AdminError &&
@@ -42,7 +51,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
     ) {
       setList(undefined);
       setDetail(undefined);
-      setSelected(undefined);
+      selectClaim(undefined);
       setSignedOut(true);
     }
     setError(
@@ -59,23 +68,28 @@ export function AdminReview({ clientId }: { clientId: string }) {
     setStatus(nextStatus);
     setCursor(null);
     setList(undefined);
-    setSelected(undefined);
+    selectClaim(undefined);
     setDetail(undefined);
     setNotice("");
   }
 
   async function decide(decision: "APPROVED" | "REJECTED") {
     if (!detail || busy) return;
+    if (pendingDecision && pendingDecision.decision !== decision) return;
     setBusy(true);
     setError("");
     setNotice("");
     const base = { id: detail.claim.id, expectedCompanyId: detail.company.id };
-    const input: ReviewDecisionInput =
-      decision === "REJECTED"
-        ? { ...base, decision, reason: reason.trim() }
-        : { ...base, decision };
+    let input = pendingDecision;
+    if (!input) {
+      input =
+        decision === "REJECTED"
+          ? { ...base, decision, reason: reason.trim() }
+          : { ...base, decision };
+    }
     try {
       await adminRequest("", { action: "decide", input });
+      setPendingDecision(undefined);
       setNotice(
         decision === "APPROVED"
           ? "승인했어요. 신청자의 사용 가능 한도는 그대로 유지돼요."
@@ -83,6 +97,11 @@ export function AdminReview({ clientId }: { clientId: string }) {
       );
       setReason("");
     } catch (error) {
+      const definitive =
+        error instanceof AdminError &&
+        error.status >= 400 &&
+        error.status < 500;
+      setPendingDecision(definitive ? undefined : input);
       report(error);
     } finally {
       setBusy(false);
@@ -97,7 +116,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
       await adminRequest("", { action: "signOut" });
       setSignedOut(true);
       setList(undefined);
-      setSelected(undefined);
+      selectClaim(undefined);
       setDetail(undefined);
       setError("");
       setNotice("");
@@ -130,7 +149,6 @@ export function AdminReview({ clientId }: { clientId: string }) {
 
   useEffect(() => {
     setDetail(undefined);
-    setReason("");
     setReceiptFailed(false);
     setReceiptReady(false);
     setDetailLoading(false);
@@ -143,7 +161,14 @@ export function AdminReview({ clientId }: { clientId: string }) {
       controller.signal,
     )
       .then((result) => {
-        if (!controller.signal.aborted) setDetail(result);
+        if (controller.signal.aborted) return;
+        if (reviewerId.current !== result.reviewerId) {
+          setReason("");
+          setPendingDecision(undefined);
+        }
+        if (result.claim.status !== "SUBMITTED") setPendingDecision(undefined);
+        reviewerId.current = result.reviewerId;
+        setDetail(result);
       })
       .catch((error) => {
         if (!controller.signal.aborted) report(error);
@@ -220,7 +245,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
                 min="2000-01"
                 max="2099-12"
                 value={month}
-                disabled={busy}
+                disabled={busy || !!pendingDecision}
                 onChange={(event) => {
                   if (/^20\d{2}-(0[1-9]|1[0-2])$/.test(event.target.value))
                     filter(event.target.value, status);
@@ -233,7 +258,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
                 id="review-status"
                 className="h-12 rounded-xl border border-border bg-card px-3"
                 value={status}
-                disabled={busy}
+                disabled={busy || !!pendingDecision}
                 onChange={(event) =>
                   filter(month, event.target.value as ClaimStatus | "")
                 }
@@ -291,10 +316,10 @@ export function AdminReview({ clientId }: { clientId: string }) {
                     </span>
                     <Button
                       variant="outline"
-                      disabled={busy}
+                      disabled={busy || !!pendingDecision}
                       aria-expanded={selected === item.id}
                       onClick={() => {
-                        setSelected(selected === item.id ? undefined : item.id);
+                        selectClaim(selected === item.id ? undefined : item.id);
                         setError("");
                         setNotice("");
                       }}
@@ -308,10 +333,10 @@ export function AdminReview({ clientId }: { clientId: string }) {
                 {cursor ? (
                   <Button
                     variant="outline"
-                    disabled={busy || loading}
+                    disabled={busy || loading || !!pendingDecision}
                     onClick={() => {
                       setCursor(null);
-                      setSelected(undefined);
+                      selectClaim(undefined);
                     }}
                   >
                     처음으로
@@ -320,10 +345,10 @@ export function AdminReview({ clientId }: { clientId: string }) {
                 {list.nextCursor ? (
                   <Button
                     variant="outline"
-                    disabled={busy || loading}
+                    disabled={busy || loading || !!pendingDecision}
                     onClick={() => {
                       setCursor(list.nextCursor);
-                      setSelected(undefined);
+                      selectClaim(undefined);
                     }}
                   >
                     다음 페이지
@@ -387,6 +412,12 @@ export function AdminReview({ clientId }: { clientId: string }) {
               ) : null}
               {canReview ? (
                 <>
+                  {pendingDecision ? (
+                    <p role="status">
+                      처리 결과를 확인 중이에요. 같은 요청을 다시 보내거나
+                      새로고침해 주세요.
+                    </p>
+                  ) : null}
                   <div className="space-y-2">
                     <Label htmlFor="rejection-reason">반려 사유</Label>
                     <p className="text-muted-foreground">
@@ -397,7 +428,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
                       className="min-h-28 w-full rounded-2xl border border-border bg-background p-4"
                       maxLength={500}
                       value={reason}
-                      disabled={busy}
+                      disabled={busy || !!pendingDecision}
                       onChange={(event) => setReason(event.target.value)}
                       placeholder="수정이 필요한 내용을 알려주세요."
                     />
@@ -406,7 +437,11 @@ export function AdminReview({ clientId }: { clientId: string }) {
                     <Button
                       className="min-w-36 flex-1"
                       variant="outline"
-                      disabled={busy || !reason.trim()}
+                      disabled={
+                        busy ||
+                        !reason.trim() ||
+                        pendingDecision?.decision === "APPROVED"
+                      }
                       onClick={() => void decide("REJECTED")}
                     >
                       반려하기
@@ -415,6 +450,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
                       className="min-w-36 flex-1"
                       disabled={
                         busy ||
+                        pendingDecision?.decision === "REJECTED" ||
                         receiptFailed ||
                         (claim.hasReceipt && !receiptReady)
                       }

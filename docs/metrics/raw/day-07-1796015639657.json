@@ -1,0 +1,40 @@
+{
+  "runId": "day-07-1796015639657",
+  "samples": [
+    {
+      "scenario": "browser-write-retry",
+      "index": 0,
+      "success": true,
+      "durationMs": 76.18033400000013
+    },
+    {
+      "scenario": "browser-offline-retry",
+      "index": 0,
+      "success": false,
+      "durationMs": 68.6662080000001
+    }
+  ],
+  "checks": [
+    "503 write failure preserves reason after detail refresh",
+    "390px no horizontal overflow; manual write retry commits once"
+  ],
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n1 !== 0\n"
+  },
+  "preserved": true,
+  "summary": {
+    "browser-write-retry": {
+      "attempts": 1,
+      "successes": 1,
+      "medianMs": 76.18033400000013,
+      "p95Ms": 76.18033400000013
+    },
+    "browser-offline-retry": {
+      "attempts": 1,
+      "successes": 0,
+      "medianMs": null,
+      "p95Ms": null
+    }
+  }
+}
