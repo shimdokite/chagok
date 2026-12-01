@@ -6,12 +6,12 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useSession } from "../auth/SessionProvider";
-import { benefitKey, requireCompanyScope } from "./cache";
+import { benefitKey, refreshBenefits, requireCompanyScope } from "./cache";
 import { benefitsClient, needsSessionRefresh } from "./api";
 import { demoHome, demoHistory, demoDetail, demoPolicy } from "./demo";
 import type { HistoryInput, HistoryData } from "@chagok/contracts/benefits";
 
-function useBenefitAccess() {
+function useBenefitAccess(resource: string, filter: string, status?: string) {
   const { state, controller } = useSession();
   const queryClient = useQueryClient();
   const missingRecordChecked = useRef(false);
@@ -20,8 +20,11 @@ function useBenefitAccess() {
   useFocusEffect(
     useCallback(() => {
       if (!isDemo && enabled)
-        void queryClient.invalidateQueries({ queryKey: ["benefits"] });
-    }, [isDemo, enabled, queryClient]),
+        void refreshBenefits(
+          queryClient,
+          benefitKey(state, resource, filter, ...(status ? [status] : [])),
+        );
+    }, [isDemo, enabled, queryClient, state, resource, filter, status]),
   );
 
   async function read<
@@ -51,13 +54,18 @@ function useBenefitAccess() {
     }
   }
 
-  return { state, isDemo, enabled, read };
+  return {
+    isDemo,
+    enabled,
+    read,
+    queryKey: benefitKey(state, resource, filter, ...(status ? [status] : [])),
+  };
 }
 
 export function useHome(month: string) {
-  const access = useBenefitAccess();
+  const access = useBenefitAccess("home", month);
   return useQuery({
-    queryKey: benefitKey(access.state, "home", month),
+    queryKey: access.queryKey,
     enabled: access.enabled,
 
     queryFn: ({ signal }) =>
@@ -70,14 +78,13 @@ export function useHome(month: string) {
 }
 
 export function useHistory(input: Omit<HistoryInput, "cursor">) {
-  const access = useBenefitAccess();
+  const access = useBenefitAccess(
+    "history",
+    input.month,
+    input.status ?? "ALL",
+  );
   return useInfiniteQuery({
-    queryKey: benefitKey(
-      access.state,
-      "history",
-      input.month,
-      input.status ?? "ALL",
-    ),
+    queryKey: access.queryKey,
     enabled: access.enabled,
     initialPageParam: undefined as HistoryInput["cursor"],
 
@@ -96,9 +103,9 @@ export function useHistory(input: Omit<HistoryInput, "cursor">) {
 }
 
 export function useDetail(id: string) {
-  const access = useBenefitAccess();
+  const access = useBenefitAccess("detail", id);
   return useQuery({
-    queryKey: benefitKey(access.state, "detail", id),
+    queryKey: access.queryKey,
     enabled: access.enabled,
 
     queryFn: ({ signal }) =>
@@ -111,9 +118,9 @@ export function useDetail(id: string) {
 }
 
 export function usePolicy(month: string) {
-  const access = useBenefitAccess();
+  const access = useBenefitAccess("policy", month);
   return useQuery({
-    queryKey: benefitKey(access.state, "policy", month),
+    queryKey: access.queryKey,
     enabled: access.enabled,
 
     queryFn: ({ signal }) =>

@@ -386,3 +386,13 @@ Codex 기본/권한 확장 실행은 PostCSS 통신 포트 생성 EPERM으로 �
 Node24.22.3 최종42파일379테스트, 스타일151파일0위반, 타입4workspace와 webpack production빌드 통과. 기본Turbopack은 포트 생성EPERM으로 실패했다. 독립리뷰4건을 실패 재현 후 보완했다. 합성 Chrome390px에서 입력 보존/계정 전환/미확정 결정/세션 만료와 복구를 확인했고, 최종복구33/33과 기존DB7테이블 전후 동일을 확인했다. 초기 제품/검증도구/환경 실패와 중단된 fixture후속 정리도 원본에 남겼다.
 
 [AC와 실행 증거](verification/day-07.md), [측정과8일차 가설](metrics/daily/day-07.md). 사용자 확인용 Chrome에서 http://localhost:3001/admin 을 열었다. 이번실제iOS/Android/Safari, 사용자 직접확인은 미검증이며 일반터미널 기본빌드도 재실행하지 않았다. 학습은 로컬에만 보존하며 기존학습/next-env/handoff를 유지한다. 최신초안만 작성, commit/push/PR없음.
+
+## 2026-11-30 — 8일차 실측 기반 조회 최적화
+
+[8일차 계획](plans/day-08.md)에 따라 직원 화면 포커스의 전체 benefits 무효화를 정확한 화면 키로 줄이고, 앱 활성화와 겹치는 일반 재조회는 공유하도록 구현했다. mutation 완료 후 갱신은 기본 취소/재조회를 유지한다. 독립 리뷰에서 발견한 더 보기 중 첫 페이지의 외부 승인 미반영을 InfiniteQueryObserver 실패 테스트로 확인하고 페이지 추가는 취소 후 전체 재조회하도록 보완했다.
+
+최종 production 동일 조건 전후 각각 4시나리오×20회, 80/80 성공. 회당 포커스 요청2→1, 중첩4→2와 취소2→0을 확인했다. 관리자 API는 서로 다른 목록/상세 조회로 유지했다. 인위적인 중첩 조건과 localhost 측정이며 기기 속도 개선으로 일반화하지 않는다. [원본/환경/해석](metrics/daily/day-08.md).
+
+최종 Node24 전체42파일385테스트, 타입4workspace, style152파일 통과. 기본 Turbopack 빌드는 EPERM으로 실패했고 webpack production 빌드는 통과했다. Chrome 데모 홈→내역→상세→홈 복귀와 합성 관리자320/390/768px를 확인했다. [AC별 결과와 수동 확인](verification/day-08.md). 사용자 확인 URL은 http://localhost:8081/home 및 http://127.0.0.1:3002/admin 이다. 이번 실제 iOS/Android/Safari/Release와 사용자 직접 확인은 미검증이며 9일차 확인 대상으로 남긴다.
+
+기존 사용자 next-env/handoff와 기존 학습을 보존했다. 새 학습 기록은 로컬 전용이며 Git 추적/staged/브랜치 학습 diff가 없다. 최신 PR/커밋 초안만 갱신하고 commit/push/PR 생성은 하지 않았다.

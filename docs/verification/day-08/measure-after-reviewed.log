@@ -1,0 +1,58 @@
+(node:14466) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14466) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/apps/mobile/src/benefits/cache.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/apps/mobile/package.json.
+(node:14466) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/api/src/auth/store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/api/package.json.
+(node:14466) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/doyeon/Desktop/chagok/packages/contracts/src/benefits.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/doyeon/Desktop/chagok/packages/contracts/package.json.
+{
+  "runId": "day-08-after-1796019894188",
+  "summary": {
+    "focus-only": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 20,
+      "cancelled": 0,
+      "responseBytes": 11120,
+      "medianMs": 2.901457999999991,
+      "p95Ms": 3.4936250000000086
+    },
+    "active-focus-overlap": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 40,
+      "cancelled": 0,
+      "responseBytes": 18740,
+      "medianMs": 45.777041499999996,
+      "p95Ms": 48.67854200000011
+    },
+    "focus-active-overlap": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 40,
+      "cancelled": 0,
+      "responseBytes": 18740,
+      "medianMs": 49.035270500000024,
+      "p95Ms": 50.93416699999989
+    },
+    "admin-refresh": {
+      "attempts": 20,
+      "successes": 20,
+      "requests": 40,
+      "cancelled": 0,
+      "responseBytes": 19580,
+      "medianMs": 58.74041699999998,
+      "p95Ms": 82.13670900000034
+    }
+  },
+  "checks": [
+    "all employee reads preserve 99000 available and SUBMITTED claim",
+    "admin 20 refreshes, 320/390/768px no overflow, no pageerror, no writes"
+  ],
+  "cleanupErrors": [],
+  "preserved": true
+}

@@ -14,6 +14,7 @@ const host = vi.hoisted(() => ({
   ref: { current: false },
   onFocus: undefined as (() => void) | undefined,
   client: undefined as unknown as QueryClient,
+  cache: undefined as unknown as BenefitsCache,
   controller: undefined as unknown as SessionController,
 }));
 vi.mock("react", async (original) => ({
@@ -93,6 +94,7 @@ async function setup(code: "NOT_FOUND" | "UNAUTHORIZED" = "NOT_FOUND") {
   host.controller = controller;
   const cache = new BenefitsCache(controller.snapshot());
   host.client = cache.client;
+  host.cache = cache;
   vi.stubGlobal("fetch", async () => {
     requests++;
     await new Promise((resolve) => setTimeout(resolve, 5));
@@ -183,3 +185,71 @@ it("화면 포커스가 활성 상세를 실제로 재조회한다", async () =>
   expect(run.counts().requests).toBe(before + 1);
   expect(run.counts().sessionChecks).toBe(1);
 });
+
+it("상세 포커스는 다른 활성 화면을 갱신하지 않는다", async () => {
+  await setup();
+  let homeReads = 0;
+  const home = new QueryObserver(host.client, {
+    queryKey: ["benefits", "alice", "grove", "home", "2026-11"],
+
+    queryFn: async () => ++homeReads,
+  });
+  cleanup.push(() => home.destroy());
+  cleanup.push(home.subscribe(() => {}));
+  await vi.advanceTimersByTimeAsync(10);
+  expect(homeReads).toBe(1);
+  host.onFocus?.();
+  await vi.advanceTimersByTimeAsync(20);
+  expect(homeReads).toBe(1);
+});
+
+it.each(["active-first", "focus-first"])(
+  "%s 중첩 복귀는 진행 중인 상세 조회를 취소하거나 중복하지 않는다",
+  async (order) => {
+    await setup();
+    let requests = 0;
+    let aborted = 0;
+    vi.stubGlobal("fetch", async (_url: unknown, init?: RequestInit) => {
+      requests++;
+      init?.signal?.addEventListener("abort", () => aborted++);
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      return new Response(
+        JSON.stringify({
+          result: {
+            data: { company: { id: "grove" }, claim: { status: "APPROVED" } },
+          },
+        }),
+      );
+    });
+    // Seed a successful value: Query cancels refetches only when data exists.
+    host.client.setQueryData(
+      ["benefits", "alice", "grove", "detail", "missing"],
+      { company: { id: "grove" }, claim: { status: "SUBMITTED" } },
+    );
+
+    function active() {
+      void host.cache.refresh();
+    }
+
+    if (order === "active-first") active();
+    else host.onFocus?.();
+    await vi.advanceTimersByTimeAsync(1);
+    if (order === "active-first") host.onFocus?.();
+    else active();
+    await vi.advanceTimersByTimeAsync(50);
+    expect(requests).toBe(1);
+    expect(aborted).toBe(0);
+    expect(
+      host.client.getQueryData([
+        "benefits",
+        "alice",
+        "grove",
+        "detail",
+        "missing",
+      ]),
+    ).toMatchObject({ claim: { status: "APPROVED" } });
+    host.onFocus?.();
+    await vi.advanceTimersByTimeAsync(50);
+    expect(requests).toBe(2);
+  },
+);

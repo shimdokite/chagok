@@ -1,0 +1,19 @@
+{
+  "runId": "day-08-after-1796019860441",
+  "measuredAt": "2026-11-30T06:24:20.522Z",
+  "node": "v24.22.3",
+  "os": "darwin 27.2.0 arm64",
+  "sourceRef": "15228860d04b60ce7d3089725e808b61291f91c9",
+  "sourceHashes": {
+    "apps/mobile/src/benefits/cache.ts": "1965d47338fe6c959be448f6eee20432855b399a41f6f30076fef4eaddb97d75",
+    "apps/mobile/src/benefits/queries.ts": "a1b09d247029d5e5de57c0425dd84b625331e0f547f340f4948a8fbe48bbb91b",
+    "packages/api/scripts/measure-day08.mjs": "8e9f505240a6350e8e26d27c557ea7cf291b6741c9041476f68f5e0fe6973b74"
+  },
+  "buildId": "FFG66btthWeaCfNNLIkLV",
+  "server": "http://127.0.0.1:3002, Next production webpack, PostgreSQL local",
+  "browser": "Chrome headless 390x844; layout 320/390/768",
+  "method": "3 warmups + 20 samples each; real QueryObserver/tRPC HTTP, focus lifecycle invoked deterministically (not RN renderer); two active cached screens; overlap starts 5ms apart and holds received response 40ms; no other builds/tests concurrent",
+  "timing": "performance.now from lifecycle invocation to validated cache; admin click to two HTTP200 bodies + list loading hidden + detail visible; no paint guarantee",
+  "bytes": "received uncompressed JSON body bytes, includes bodies received before cancellation; not wire bytes; initial cache fills excluded",
+  "preserved": null
+}

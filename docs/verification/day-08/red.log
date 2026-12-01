@@ -1,0 +1,68 @@
+
+> chagok@0.1.0 pretest
+> npm run style:check
+
+
+> chagok@0.1.0 style:check
+> node scripts/check-function-spacing.mjs
+
+코드 간격: 151개 파일 검사, 위반 0건
+
+> chagok@0.1.0 test
+> vitest run apps/mobile/src/benefits/queries.test.ts
+
+
+ RUN  v5.1.0 /Users/doyeon/Desktop/chagok
+
+ ❯ apps/mobile/src/benefits/queries.test.ts (7 tests | 3 failed) 47ms
+   × 상세 포커스는 다른 활성 화면을 갱신하지 않는다 6ms
+   × active-first 중첩 복귀는 진행 중인 상세 조회를 취소하거나 중복하지 않는다 3ms
+   × focus-first 중첩 복귀는 진행 중인 상세 조회를 취소하거나 중복하지 않는다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/mobile/src/benefits/queries.test.ts > 상세 포커스는 다른 활성 화면을 갱신하지 않는다
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ apps/mobile/src/benefits/queries.test.ts:203:21
+    201|   host.onFocus?.();
+    202|   await vi.advanceTimersByTimeAsync(20);
+    203|   expect(homeReads).toBe(1);
+       |                     ^
+    204| });
+    205|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/mobile/src/benefits/queries.test.ts > active-first 중첩 복귀는 진행 중인 상세 조회를 취소하거나 중복하지 않는다
+ FAIL  apps/mobile/src/benefits/queries.test.ts > focus-first 중첩 복귀는 진행 중인 상세 조회를 취소하거나 중복하지 않는다
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ apps/mobile/src/benefits/queries.test.ts:240:22
+    238|     else active();
+    239|     await vi.advanceTimersByTimeAsync(50);
+    240|     expect(requests).toBe(1);
+       |                      ^
+    241|     expect(aborted).toBe(0);
+    242|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  15:16:08
+   Duration  350ms (transform 37%, import 34%, tests 26%, worker 3%)
+

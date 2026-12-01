@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { InfiniteQueryObserver, QueryObserver } from "@tanstack/react-query";
 import { BenefitsCache, benefitKey } from "./cache";
 import type { AuthState } from "../auth/session";
 
@@ -123,4 +124,108 @@ it("외부 검토 후 갱신은 30초 캐시도 무효화하고 새 상태를 �
   await cache.refresh();
   expect(await cache.client.fetchQuery(options)).toBe("REJECTED");
   cache.dispose();
+});
+
+it("mutation 완료는 겹친 생명주기 읽기를 교체하고 이전 잔액을 복원하지 않는다", async () => {
+  const cache = new BenefitsCache(state);
+  const queryKey = benefitKey(state, "home", "2026-11");
+  const reads: { signal: AbortSignal; complete: (amount: number) => void }[] =
+    [];
+  const observer = new QueryObserver(cache.client, {
+    queryKey,
+    initialData: 99000,
+
+    queryFn: ({ signal }) =>
+      new Promise<number>((complete) => {
+        reads.push({ signal, complete });
+      }),
+  });
+  const unsubscribe = observer.subscribe(() => {});
+  try {
+    const foreground = cache.refresh();
+    expect(reads).toHaveLength(1);
+    // A write settles after the read started. Existing ClaimHost invalidation
+    // must cancel that stale read even though lifecycle events share reads.
+    const afterMutation = cache.client.invalidateQueries({
+      queryKey: ["benefits"],
+    });
+    expect(reads).toHaveLength(2);
+    expect(reads[0].signal.aborted).toBe(true);
+    reads[1].complete(100000);
+    await afterMutation;
+    reads[0].complete(99000);
+    await foreground;
+    expect(observer.getCurrentResult().data).toBe(100000);
+  } finally {
+    unsubscribe();
+    observer.destroy();
+    cache.dispose();
+  }
+});
+
+it("생명주기 조회 실패 뒤 다음 복귀는 다시 요청하고 반려 상태를 반영한다", async () => {
+  const cache = new BenefitsCache(state);
+  let fail = true;
+  const observer = new QueryObserver(cache.client, {
+    queryKey: benefitKey(state, "detail", "claim"),
+    initialData: "SUBMITTED",
+
+    queryFn: async () => {
+      if (fail) throw new Error("offline");
+      return "REJECTED";
+    },
+  });
+  const unsubscribe = observer.subscribe(() => {});
+  try {
+    await cache.refresh();
+    expect(observer.getCurrentResult().status).toBe("error");
+    fail = false;
+    await cache.refresh();
+    expect(observer.getCurrentResult().status).toBe("success");
+    expect(observer.getCurrentResult().data).toBe("REJECTED");
+  } finally {
+    unsubscribe();
+    observer.destroy();
+    cache.dispose();
+  }
+});
+
+it("더 보기 중 복귀하면 첫 페이지도 다시 읽어 외부 승인 상태를 반영한다", async () => {
+  const cache = new BenefitsCache(state);
+  const queryKey = benefitKey(state, "history", "2026-11", "ALL");
+  let status = "SUBMITTED";
+  let finishPage: (() => void) | undefined;
+  let pageSignal: AbortSignal | undefined;
+  const observer = new InfiniteQueryObserver(cache.client, {
+    queryKey,
+    initialPageParam: 0,
+
+    queryFn: async ({ pageParam, signal }) => {
+      if (pageParam === 1) {
+        pageSignal = signal;
+        await new Promise<void>((resolve) => {
+          finishPage = resolve;
+        });
+      }
+      return { status, nextCursor: pageParam === 0 ? 1 : undefined };
+    },
+
+    getNextPageParam: (last) => last.nextCursor,
+  });
+  const unsubscribe = observer.subscribe(() => {});
+  try {
+    await observer.refetch();
+    const more = observer.fetchNextPage();
+    status = "APPROVED";
+    const refresh = cache.refresh();
+    finishPage?.();
+    await Promise.all([more, refresh]);
+    expect(pageSignal?.aborted).toBe(true);
+    expect(observer.getCurrentResult().data?.pages[0].status).toBe("APPROVED");
+  } finally {
+    finishPage?.();
+    unsubscribe();
+    observer.destroy();
+    cache.dispose();
+  }
 });
