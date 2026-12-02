@@ -36,6 +36,14 @@ export function AdminReview({ clientId }: { clientId: string }) {
   const [detailLoading, setDetailLoading] = useState(false);
   const claim = detail?.claim;
   const canReview = claim?.status === "SUBMITTED" && !claim.isOwn;
+  const items = list?.items ?? [];
+  const pendingClaim =
+    pendingDecision &&
+    claim?.id === pendingDecision.id &&
+    !items.some((item) => item.id === claim.id)
+      ? claim
+      : undefined;
+  const visibleItems = pendingClaim ? [pendingClaim, ...items] : items;
 
   function selectClaim(id: string | undefined) {
     setSelected(id);
@@ -96,6 +104,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
           : "반려했어요. 신청자의 사용 가능 한도가 복원됐어요.",
       );
       setReason("");
+      setCursor(null);
     } catch (error) {
       const definitive =
         error instanceof AdminError &&
@@ -105,7 +114,6 @@ export function AdminReview({ clientId }: { clientId: string }) {
       report(error);
     } finally {
       setBusy(false);
-      setCursor(null);
       refresh();
     }
   }
@@ -292,12 +300,12 @@ export function AdminReview({ clientId }: { clientId: string }) {
                 검토할 신청{" "}
                 <strong className="ml-3 text-3xl">{list.pendingCount}건</strong>
               </h2>
-              {list.items.length === 0 ? (
+              {visibleItems.length === 0 ? (
                 <p className="py-6 text-muted-foreground">
                   선택한 조건의 신청이 없어요.
                 </p>
               ) : (
-                list.items.map((item) => (
+                visibleItems.map((item) => (
                   <article
                     key={item.id}
                     className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-5"
@@ -318,6 +326,7 @@ export function AdminReview({ clientId }: { clientId: string }) {
                       variant="outline"
                       disabled={busy || !!pendingDecision}
                       aria-expanded={selected === item.id}
+                      aria-controls={`review-detail-${item.id}`}
                       onClick={() => {
                         selectClaim(selected === item.id ? undefined : item.id);
                         setError("");
@@ -326,6 +335,129 @@ export function AdminReview({ clientId }: { clientId: string }) {
                     >
                       {selected === item.id ? "접기" : "검토하기"}
                     </Button>
+                    {selected === item.id ? (
+                      <div id={`review-detail-${item.id}`} className="w-full">
+                        {detailLoading ? (
+                          <p role="status">상세 내용을 불러오는 중…</p>
+                        ) : null}
+                        {detail && claim?.id === item.id ? (
+                          <section
+                            aria-label="신청 상세"
+                            className="space-y-5 rounded-3xl border border-border bg-card p-5 sm:p-8"
+                          >
+                            <div className="flex flex-wrap justify-between gap-3">
+                              <h4 className="text-xl font-semibold">
+                                신청 상세
+                              </h4>
+                              <span>{statusLabels[claim.status]}</span>
+                            </div>
+                            <p className="break-words text-xl font-semibold">
+                              {claim.title} /{" "}
+                              {claim.amount.toLocaleString("ko-KR")}원
+                            </p>
+                            <p>
+                              {claim.applicantLabel} / {claim.category} / 사용일{" "}
+                              {claim.usedOn}
+                            </p>
+                            {claim.hasReceipt ? (
+                              <>
+                                {receiptFailed ? (
+                                  <p role="alert">
+                                    영수증을 불러오지 못했어요. 새로고침해 다시
+                                    확인해 주세요.
+                                  </p>
+                                ) : (
+                                  <img
+                                    key={`${claim.id}:${revision}`}
+                                    src={`/api/admin?id=${encodeURIComponent(claim.id)}&receipt=1`}
+                                    alt="신청자가 첨부한 영수증"
+                                    className="mx-auto max-h-[600px] max-w-full rounded-2xl border border-border object-contain"
+                                    onLoad={() => setReceiptReady(true)}
+                                    onError={() => setReceiptFailed(true)}
+                                  />
+                                )}
+                              </>
+                            ) : (
+                              <p className="rounded-2xl bg-muted p-6">
+                                첨부된 영수증이 없는 신청이에요.
+                              </p>
+                            )}
+                            {claim.rejectionReason ? (
+                              <p className="whitespace-pre-wrap break-words rounded-2xl bg-muted p-4">
+                                반려 사유: {claim.rejectionReason}
+                              </p>
+                            ) : null}
+                            {claim.reviewedAt ? (
+                              <p className="text-muted-foreground">
+                                처리 시각:{" "}
+                                {new Date(claim.reviewedAt).toLocaleString(
+                                  "ko-KR",
+                                )}
+                              </p>
+                            ) : null}
+                            {claim.isOwn && claim.status === "SUBMITTED" ? (
+                              <p>본인 신청은 다른 담당자가 검토해야 해요.</p>
+                            ) : null}
+                            {canReview ? (
+                              <>
+                                {pendingDecision ? (
+                                  <p role="status">
+                                    처리 결과를 확인 중이에요. 같은 요청을 다시
+                                    보내거나 새로고침해 주세요.
+                                  </p>
+                                ) : null}
+                                <div className="space-y-2">
+                                  <Label htmlFor="rejection-reason">
+                                    반려 사유
+                                  </Label>
+                                  <p className="text-muted-foreground">
+                                    반려할 때만 입력해 주세요. 최대 500자예요.
+                                  </p>
+                                  <textarea
+                                    id="rejection-reason"
+                                    className="min-h-28 w-full rounded-2xl border border-border bg-background p-4"
+                                    maxLength={500}
+                                    value={reason}
+                                    disabled={busy || !!pendingDecision}
+                                    onChange={(event) =>
+                                      setReason(event.target.value)
+                                    }
+                                    placeholder="수정이 필요한 내용을 알려주세요."
+                                  />
+                                </div>
+                                <div className="flex flex-wrap gap-3">
+                                  <Button
+                                    className="min-w-36 flex-1"
+                                    variant="outline"
+                                    disabled={
+                                      busy ||
+                                      !reason.trim() ||
+                                      pendingDecision?.decision === "APPROVED"
+                                    }
+                                    onClick={() => void decide("REJECTED")}
+                                  >
+                                    반려하기
+                                  </Button>
+                                  <Button
+                                    className="min-w-36 flex-1"
+                                    disabled={
+                                      busy ||
+                                      pendingDecision?.decision ===
+                                        "REJECTED" ||
+                                      receiptFailed ||
+                                      (claim.hasReceipt && !receiptReady)
+                                    }
+                                    onClick={() => void decide("APPROVED")}
+                                  >
+                                    {busy ? "처리 중…" : "승인하기"}
+                                  </Button>
+                                </div>
+                              </>
+                            ) : null}
+                          </section>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </article>
                 ))
               )}
@@ -355,112 +487,6 @@ export function AdminReview({ clientId }: { clientId: string }) {
                   </Button>
                 ) : null}
               </div>
-            </section>
-          ) : null}
-          {detailLoading ? <p role="status">상세 내용을 불러오는 중…</p> : null}
-          {detail && claim ? (
-            <section
-              aria-label="신청 상세"
-              className="space-y-5 rounded-3xl border border-border bg-card p-5 sm:p-8"
-            >
-              <div className="flex flex-wrap justify-between gap-3">
-                <h2 className="text-2xl font-semibold">신청 상세</h2>
-                <span>{statusLabels[claim.status]}</span>
-              </div>
-              <p className="break-words text-xl font-semibold">
-                {claim.title} / {claim.amount.toLocaleString("ko-KR")}원
-              </p>
-              <p>
-                {claim.applicantLabel} / {claim.category} / 사용일{" "}
-                {claim.usedOn}
-              </p>
-              {claim.hasReceipt ? (
-                <>
-                  {receiptFailed ? (
-                    <p role="alert">
-                      영수증을 불러오지 못했어요. 새로고침해 다시 확인해 주세요.
-                    </p>
-                  ) : (
-                    <img
-                      key={`${claim.id}:${revision}`}
-                      src={`/api/admin?id=${encodeURIComponent(claim.id)}&receipt=1`}
-                      alt="신청자가 첨부한 영수증"
-                      className="mx-auto max-h-[600px] max-w-full rounded-2xl border border-border object-contain"
-                      onLoad={() => setReceiptReady(true)}
-                      onError={() => setReceiptFailed(true)}
-                    />
-                  )}
-                </>
-              ) : (
-                <p className="rounded-2xl bg-muted p-6">
-                  첨부된 영수증이 없는 신청이에요.
-                </p>
-              )}
-              {claim.rejectionReason ? (
-                <p className="whitespace-pre-wrap break-words rounded-2xl bg-muted p-4">
-                  반려 사유: {claim.rejectionReason}
-                </p>
-              ) : null}
-              {claim.reviewedAt ? (
-                <p className="text-muted-foreground">
-                  처리 시각:{" "}
-                  {new Date(claim.reviewedAt).toLocaleString("ko-KR")}
-                </p>
-              ) : null}
-              {claim.isOwn && claim.status === "SUBMITTED" ? (
-                <p>본인 신청은 다른 담당자가 검토해야 해요.</p>
-              ) : null}
-              {canReview ? (
-                <>
-                  {pendingDecision ? (
-                    <p role="status">
-                      처리 결과를 확인 중이에요. 같은 요청을 다시 보내거나
-                      새로고침해 주세요.
-                    </p>
-                  ) : null}
-                  <div className="space-y-2">
-                    <Label htmlFor="rejection-reason">반려 사유</Label>
-                    <p className="text-muted-foreground">
-                      반려할 때만 입력해 주세요. 최대 500자예요.
-                    </p>
-                    <textarea
-                      id="rejection-reason"
-                      className="min-h-28 w-full rounded-2xl border border-border bg-background p-4"
-                      maxLength={500}
-                      value={reason}
-                      disabled={busy || !!pendingDecision}
-                      onChange={(event) => setReason(event.target.value)}
-                      placeholder="수정이 필요한 내용을 알려주세요."
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    <Button
-                      className="min-w-36 flex-1"
-                      variant="outline"
-                      disabled={
-                        busy ||
-                        !reason.trim() ||
-                        pendingDecision?.decision === "APPROVED"
-                      }
-                      onClick={() => void decide("REJECTED")}
-                    >
-                      반려하기
-                    </Button>
-                    <Button
-                      className="min-w-36 flex-1"
-                      disabled={
-                        busy ||
-                        pendingDecision?.decision === "REJECTED" ||
-                        receiptFailed ||
-                        (claim.hasReceipt && !receiptReady)
-                      }
-                      onClick={() => void decide("APPROVED")}
-                    >
-                      {busy ? "처리 중…" : "승인하기"}
-                    </Button>
-                  </div>
-                </>
-              ) : null}
             </section>
           ) : null}
         </>
